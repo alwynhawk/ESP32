@@ -1,0 +1,394 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  background: url('../Media/bg/bg3.jpg') repeat;
+  font-family: 'Comic Neue', cursive;
+  color: #000;
+  font-size: 14px;
+  cursor: url('../Media/cursor/Ralsei%20(Deltarune)%20Normal%20Select.cur'), auto;
+  transition: filter 0.5s ease;
+}
+
+body.brightness-up {
+  filter: brightness(2.5) contrast(1.1);
+}
+
+body.rain-active::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../Media/weather/rain2.gif') repeat;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body.snow-active::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../Media/weather/snow2.gif') repeat;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body.blood-active::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../Media/weather/rain2.gif') repeat;
+  filter: sepia(100%) saturate(10000%) hue-rotate(345deg) brightness(0.4) contrast(1.5);
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.title {
+  background: #000080;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 4px 8px;
+  border: 2px outset #aaa;
+  text-align: center;
+  animation: rainbow-text 2s linear infinite;
+}
+
+@keyframes rainbow-text {
+  0% {
+    color: #ff0000;
+  }
+
+  15% {
+    color: #ff7f00;
+  }
+
+  30% {
+    color: #ffff00;
+  }
+
+  45% {
+    color: #00ff00;
+  }
+
+  60% {
+    color: #00ffff;
+  }
+
+  75% {
+    color: #0000ff;
+  }
+
+  90% {
+    color: #8b00ff;
+  }
+
+  100% {
+    color: #ff0000;
+  }
+}
+
+@keyframes rainbow-border {
+  0% { border-color: #ff0000; }
+  15% { border-color: #ff7f00; }
+  30% { border-color: #ffff00; }
+  45% { border-color: #00ff00; }
+  60% { border-color: #00ffff; }
+  75% { border-color: #0000ff; }
+  90% { border-color: #8b00ff; }
+  100% { border-color: #ff0000; }
+}
+
+hr {
+  border: 2px outset;
+  margin: 10px 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.nav-btn {
+  padding: 4px 12px;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  color: #000;
+  text-decoration: none;
+  font-family: 'Comic Neue', cursive;
+  font-size: 13px;
+  cursor: url('../Media/cursor/Ralsei%20(Deltarune)%20Link%20Select.cur'), pointer;
+}
+
+a,
+button,
+.window-controls span,
+.weather-panel img {
+  cursor: url('../Media/cursor/Ralsei%20(Deltarune)%20Link%20Select.cur'), pointer !important;
+}
+
+.nav-btn:hover {
+  background: #d0d0d0;
+}
+
+.nav-btn:active {
+  border-style: inset;
+}
+
+/* --- About Section --- */
+.about-section {
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  padding: 8px 12px;
+  margin: 4px auto;
+  max-width: 600px;
+  color: #000;
+  font-size: 13px;
+  text-align: center;
+}
+
+.about-section h2 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.about-section p {
+  line-height: 1.4;
+}
+
+.esp-img {
+  max-width: 200px;
+  display: block;
+  position: fixed;
+  top: 200px;
+  left: 8px;
+}
+
+.looknow-img {
+  display: block;
+  margin: 40px 4px 0 auto;
+}
+
+/* --- Right-side text box --- */
+.side-box {
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  padding: 8px 12px;
+  margin: 4px 4px 4px auto;
+  max-width: 400px;
+  color: #000;
+  font-size: 13px;
+  text-align: center;
+}
+
+.side-box h2 {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.side-box p {
+  line-height: 1.4;
+}
+
+/* --- Bottom Right Container --- */
+.bottom-right-container {
+  position: fixed;
+  bottom: 28px;
+  right: 4px;
+  left: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  z-index: 10;
+}
+
+.counters-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* --- Visitor Counters --- */
+.visitor-counter,
+.user.info.stolen,
+.time-spent-box {
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+
+#visitor-count {
+  font-weight: bold;
+}
+
+/* --- Microbanners --- */
+.microbanners {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+}
+
+.microbanners img {
+  width: 88px;
+  height: 31px;
+}
+
+/* --- Site Developer (bottom left) --- */
+.site-dev {
+  position: fixed;
+  bottom: 120px;
+  left: 8px;
+  text-align: center;
+  z-index: 11;
+}
+
+.site-dev-label {
+  display: block;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: url('../Media/cursor/Ralsei (Deltarune) Link Select.cur'), pointer;
+}
+
+.site-dev-arrow {
+  display: block;
+  font-size: 16px;
+  color: #c0c0c0;
+}
+
+.site-dev-img {
+  display: block;
+  transition: transform 0.1s;
+}
+
+.site-dev-img.pop {
+  transform: scale(10);
+  transform-origin: center;
+}
+
+/* --- Scrolling Marquee (pinned to bottom) --- */
+.marquee-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #000080;
+  border-top: 2px outset #aaa;
+  padding: 4px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.marquee-text {
+  display: inline-block;
+  color: #fff;
+  font-size: 13px;
+  padding-left: 100%;
+  animation: scroll-left 140s linear infinite;
+}
+
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* --- Draggable Webmaster Diary --- */
+.diary-box {
+  position: fixed;
+  top: 35%;
+  left: 20%;
+  background: #c0c0c0;
+  border: 2px outset #fff;
+  padding: 4px;
+  width: 320px;
+  z-index: 50;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 1);
+}
+
+.diary-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000080;
+  color: #fff;
+  padding: 2px 4px;
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 4px;
+  cursor: url('../Media/cursor/Ralsei (Deltarune) Link Select.cur'), move;
+  user-select: none;
+}
+
+.window-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.window-controls span {
+  display: inline-block;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px outset #fff;
+  width: 16px;
+  height: 16px;
+  text-align: center;
+  line-height: 12px;
+  font-size: 12px;
+  font-family: monospace;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.window-controls span:active {
+  border: 2px inset #fff;
+}
+
+.diary-content {
+  width: 100%;
+  height: 180px;
+  background: #fff;
+  border: 2px inset #fff;
+  padding: 4px;
+  font-size: 12px;
+  overflow-y: scroll;
+}
+
+.diary-content ul {
+  padding-left: 20px;
+}
+
+.diary-content a {
+  color: #0000FF;
+  text-decoration: underline;
+}

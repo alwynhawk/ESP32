@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FREE Reading + Games!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Bouncing DVD Logo -->
+  <img src="../Media/DVD_small.png" id="bouncing-dvd"
+    style="position: fixed; top: 50px; left: 50px; width: 200px; z-index: 0; pointer-events: none; filter: sepia(100%) saturate(5000%) hue-rotate(0deg);">
+
+  <h1 class="title">🎃👅😈🌪️🌈🎱🎲♟️ FREE READING + GAMES! (OFFLINE) LOCAL HOST! :] 🤓😱⭐⭐🤣😭🤣🤖🤖</h1>
+  <div class="weather-panel" style="position: absolute; top: 40px; right: 10px; display: flex; gap: 5px; z-index: 100;">
+    <img src="../Media/weather/blood.gif" alt="blood" style="width: 50px; height: 50px; cursor: pointer;"
+      onclick="toggleWeather('blood')">
+    <img src="../Media/weather/rain.gif" alt="rain" style="width: 50px; height: 50px; cursor: pointer;"
+      onclick="toggleWeather('rain')">
+    <img src="../Media/weather/snow.gif" alt="snow" style="width: 50px; height: 50px; cursor: pointer;"
+      onclick="toggleWeather('snow')">
+    <img src="../Media/weather/sun.gif" alt="sun" style="width: 50px; height: 50px; cursor: pointer;"
+      onclick="toggleBrightness()">
+  </div>
+
+  <nav class="nav">
+    <a href="reading/index.html" class="nav-btn">Reading Room</a>
+    <a href="games/index.html" class="nav-btn">Games</a>
+    <a href="guestbook.html" class="nav-btn">Guestbook</a>
+    <select id="bg-selector" class="nav-btn" onchange="changeBg()">
+      <option value="bg/bg3.jpg">Change BG</option>
+      <option value="bgbluemaze.jpg">Maze</option>
+      <option value="bg/bg1.GIF">Oil Spill</option>
+      <option value="bg/bg2.jpg">EIE</option>
+      <option value="bg/bg4.gif">Sworl</option>
+      <option value="bg/bg5.gif">Chess</option>
+      <option value="bg/bg6.gif">CATS</option>
+      <option value="bg/bg7.gif">Books</option>
+      <option value="bg/bg8.gif">Chips</option>
+      <option value="bg/bg9.jpg">Evil</option>
+      <option value="bg/bg10.gif">Shallow</option>
+      <option value="bg/bg11.gif">Forest</option>
+    </select>
+  </nav>
+
+  <div class="diary-box" id="diary-box">
+    <div class="diary-title" id="diary-header">
+      <span>Notes.txt</span>
+      <div class="window-controls" onmousedown="event.stopPropagation()">
+        <span onclick="minimizeWindow('diary-box')">-</span>
+        <span>o</span>
+        <span onclick="closeWindow('diary-box')">x</span>
+      </div>
+    </div>
+    <div class="diary-content">
+      <p><b>What is this</b><br>
+        yeah so this is a box for Links and notes and more, first here are some cool links.</p>
+      <hr>
+      <p><b>COOL LINKS:</b></p>
+      <ul>
+        <li><a href="https://fmhy.net/">Sail the 7 seas!</a></li>
+        <li><a href="#"></a></li>
+        <li><a href="#"></a></li>
+        <li><a href="#"></a></li>
+      </ul>
+      <hr>
+      <p><b>Music I like</b><br>
+      </p>
+    </div>
+  </div>
+
+  <div class="diary-box" id="chat-box" style="left: 20%; top: 65%;">
+    <div class="diary-title" id="chat-header">
+      <span>#esp32-general</span>
+      <div class="window-controls" onmousedown="event.stopPropagation()">
+        <span onclick="minimizeWindow('chat-box')">-</span>
+        <span>o</span>
+        <span onclick="closeWindow('chat-box')">x</span>
+      </div>
+    </div>
+    <div class="diary-content"
+      style="display: flex; flex-direction: column; height: 180px; padding: 2px; box-sizing: border-box;">
+      <div id="chat-messages"
+        style="flex-grow: 1; overflow-y: scroll; background: #fff; border: 2px inset #fff; padding: 4px; font-family: 'Courier New', monospace; font-size: 12px; margin-bottom: 4px; text-align: left; height: 130px;">
+        <span style="color: green;">#esp32-general</span><br>
+        <span style="color: green;"> Topic is 'What is your favorite BUG?'</span><br>
+      </div>
+      <div style="display: flex; gap: 2px;">
+        <input type="text" id="chat-input" placeholder="Type here..."
+          style="flex-grow: 1; border: 2px inset #fff; font-family: 'Courier New', monospace; font-size: 12px; padding: 2px; width: 100%; box-sizing: border-box;"
+          onkeypress="if(event.key === 'Enter') sendFakeChat()">
+        <button class="nav-btn" onclick="sendFakeChat()"
+          style="padding: 2px 8px; margin: 0; font-size: 12px; font-family: 'Courier New', monospace;">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="diary-box" id="fortune-box" style="left: 20%; top: 65%;">
+    <div class="diary-title" id="fortune-header">
+      <span>Fortune Teller</span>
+      <div class="window-controls" onmousedown="event.stopPropagation()">
+        <span onclick="minimizeWindow('fortune-box')">-</span>
+        <span>o</span>
+        <span onclick="closeWindow('fortune-box')">x</span>
+      </div>
+    </div>
+    <div class="diary-content"
+      style="text-align: center; height: auto; padding: 12px; box-sizing: border-box; background: #fff;">
+      <div id="fortune-text"
+        style="font-family: 'Courier New', monospace; font-size: 14px; min-height: 40px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+        Click the button to reveal your fortune...
+      </div>
+      <button class="nav-btn" onclick="generateFortune()">GIMME</button>
+    </div>
+  </div>
+
+  <div class="about-section">
+    <h2>ABOUT THIS PORTAL</h2>
+    <p>Welcome to the Free Reading Room! You are currently connected to a local, offline WiFi network powered by an
+      ESP32 microcontroller.</p>
+    <br>
+    <p>There is no internet access here. Everything you see is served directly from the chip.</p>
+    <br>
+    <p>Feel free to click around, play some games, or read a story while you're here. Don't forget to sign the guestbook
+      before you go!</p>
+  </div>
+
+  <img src="../Media/looknow.gif" alt="look now" class="looknow-img">
+
+  <div class="side-box">
+    <h2>How does the chip work?</h2>
+    <p>The ESP32 is a tiny microcontroller about the size of a thumb. It has WiFi built in so it can create its own
+      wireless network.</p>
+    <br>
+    <p>The fact that you can see this network means the chip is somewhere nearby, probably within 30-50 feet of you
+      right now. It's running off a USB power bank and serving this entire website from about 5 megabytes of onboard
+      storage.</p>
+    <br>
+    <p>There's no router, no modem, no internet connection. Just a $10 chip, some code, and whatever you're. Pretty cool
+      right?</p>
+  </div>
+
+  <div class="side-box">
+    <h2>Current Time</h2>
+    <div id="js-clock"
+      style="font-family: 'Courier New', Courier, monospace; font-size: 18px; font-weight: bold; color: #ff0303; background: #00ff3c; padding: 4px; border: 2px inset #fff;">
+      00:00:00 AM
+    </div>
+  </div>
+
+  <img src="../Media/esp32_nobg.png" alt="ESP32 Microcontroller" class="esp-img">
+
+  <div class="site-dev">
+    <span class="site-dev-label"
+      onclick="document.querySelector('.site-dev-img').classList.add('pop'); setTimeout(function(){document.querySelector('.site-dev-img').classList.remove('pop')}, 500)">Site
+      Developer</span>
+    <span class="site-dev-arrow">&#9660;</span>
+    <img src="../Media/thisman_small.png" alt="Site Developer" class="site-dev-img">
+  </div>
+
+  <div class="bottom-right-container">
+    <div class="counters-row">
+      <div class="time-spent-box">
+        Time spent on site: <span id="time-spent" style="font-weight: bold;">00:00</span>
+      </div>
+      <div class="user info stolen">
+        User info stolen: <span>2786</span>
+      </div>
+      <div class="visitor-counter">
+        Unique visitors: <span id="visitor-count">0</span>
+      </div>
+    </div>
+
+    <div class="microbanners">
+      <img src="../Media/microbanner/affection.gif" alt="affection">
+      <img src="../Media/microbanner/amazing_free_stuff.gif" alt="amazing free stuff">
+      <img src="../Media/microbanner/archlinux.gif" alt="archlinux">
+      <img src="../Media/microbanner/award.gif" alt="award">
+      <img src="../Media/microbanner/besteyes3.gif" alt="besteyes3">
+      <img src="../Media/microbanner/bugland.gif" alt="bugland">
+      <img src="../Media/microbanner/chill_pill.gif" alt="chill pill">
+      <img src="../Media/microbanner/e-htp.gif" alt="e-htp">
+      <img src="../Media/microbanner/ezgif2.gif" alt="ezgif2">
+      <img src="../Media/microbanner/hotgraphics.gif" alt="hotgraphics">
+      <img src="../Media/microbanner/internet-roadkill.gif" alt="internet roadkill">
+      <img src="../Media/microbanner/legalize2.gif" alt="legalize2">
+      <img src="../Media/microbanner/miku.gif" alt="miku">
+      <img src="../Media/microbanner/tohell.gif" alt="tohell">
+      <img src="../Media/microbanner/tor.gif" alt="tor">
+      <img src="../Media/microbanner/transnow2.gif" alt="transnow2">
+    </div>
+  </div>
+
+  <div class="marquee-bar">
+    <span class="marquee-text">Everything on this website is under 5mb of storage that means I have to be super carefull
+      what kind of text images videos and code to write for it. even writing this I feel like no one is going to read
+      this idk so perchance I should stop writing this now but WAIT actually have some cool easter egg to show you all,
+      oh wait its not done yet they say its under constructuon i dont know about that?? no yeah I do I made this website
+      ME I MADE IT!!! when your playing blackjack click the dice 5 times in a row! is what I would say If I was crazy at
+      programing and could make blackjack lol XD, btw this site steals your device info so I can lowkey see your make
+      and model and inject packets into your network to see what websites you visit... you better not be on anything
+      weird... sign the guest book with your venmo and ill give you 10 bucks wait no I actually wont do that im broke
+      asf, the
+      microcontroller was 10 bucks so I already spent my 10 dollars, the case was 5 as well and the usb coord that
+      connects to my powerbank
+      I have had that for a while. </span>
+  </div>
+
+  <script>
+    // Temporary visitor counter using localStorage
+    // On ESP32 this will be replaced with server-side MAC address tracking
+    (function () {
+      var id = localStorage.getItem('visitor_id');
+      if (!id) {
+        id = Math.random().toString(36).substr(2, 9);
+        localStorage.setItem('visitor_id', id);
+      }
+      // In production, this would fetch /api/visitor?id=xxx from the ESP32
+      // The ESP32 would store unique IDs and return the total count
+      // For now, just increment a local counter for demo purposes
+      var count = parseInt(localStorage.getItem('visitor_total') || '0', 10);
+      if (!localStorage.getItem('visitor_counted')) {
+        count++;
+        localStorage.setItem('visitor_total', count);
+        localStorage.setItem('visitor_counted', '1');
+      }
+      document.getElementById('visitor-count').textContent = count;
+    })();
+
+    // Background Chooser
+    function changeBg() {
+      var bg = document.getElementById('bg-selector').value;
+      document.body.style.backgroundImage = "url('../Media/" + bg + "')";
+      localStorage.setItem('selected_bg', bg);
+    }
+
+    // Load saved background on load
+    (function () {
+      var savedBg = localStorage.getItem('selected_bg');
+      if (savedBg) {
+        document.body.style.backgroundImage = "url('../Media/" + savedBg + "')";
+        var selector = document.getElementById('bg-selector');
+        if (selector) {
+          selector.value = savedBg;
+        }
+      }
+    })();
+
+    // Weather Effects
+    function toggleBrightness() {
+      document.body.classList.toggle('brightness-up');
+    }
+
+    function toggleWeather(type) {
+      var wasActive = document.body.classList.contains(type + '-active');
+      // Turn off all weathers
+      document.body.classList.remove('rain-active', 'snow-active', 'blood-active');
+      // If it wasn't active before, turn it on
+      if (!wasActive) {
+        document.body.classList.add(type + '-active');
+      }
+    }
+
+    // Randomize initial positions of draggable boxes
+    (function () {
+      var boxes = document.querySelectorAll('.diary-box');
+      boxes.forEach(function (box, i) {
+        // Stagger them diagonally to the right and down so they never stack on top of each other
+        var randLeft = 5 + (i * 15) + Math.floor(Math.random() * 10);
+        var randTop = 15 + (i * 20) + Math.floor(Math.random() * 15);
+        box.style.top = randTop + '%';
+        box.style.left = randLeft + '%';
+      });
+    })();
+
+    // Bouncing DVD Logo
+    (function () {
+      var dvd = document.getElementById("bouncing-dvd");
+      var x = 50, y = 50;
+      var dx = 1.5, dy = 1.5;
+      var hue = 0;
+      function bounce() {
+        if (!dvd) return;
+        var rect = dvd.getBoundingClientRect();
+        if (x + rect.width >= window.innerWidth || x <= 0) {
+          dx = -dx;
+          hue = (hue + 55) % 360;
+        }
+        if (y + rect.height >= window.innerHeight || y <= 0) {
+          dy = -dy;
+          hue = (hue + 55) % 360;
+        }
+        x += dx;
+        y += dy;
+        dvd.style.left = x + 'px';
+        dvd.style.top = y + 'px';
+        dvd.style.filter = "sepia(100%) saturate(5000%) hue-rotate(" + hue + "deg)";
+        requestAnimationFrame(bounce);
+      }
+      bounce();
+    })();
+
+    // Draggable Boxes
+    dragElement(document.getElementById("diary-box"), "diary-header");
+    dragElement(document.getElementById("chat-box"), "chat-header");
+    dragElement(document.getElementById("fortune-box"), "fortune-header");
+
+    function dragElement(elmnt, headerId) {
+      var pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+      if (document.getElementById(headerId)) {
+        document.getElementById(headerId).onmousedown = dragMouseDown;
+      } else {
+        elmnt.onmousedown = dragMouseDown;
+      }
+
+      function dragMouseDown(e) {
+        e = e || window.event;
+        e.preventDefault();
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        document.onmouseup = closeDragElement;
+        document.onmousemove = elementDrag;
+      }
+
+      function elementDrag(e) {
+        e = e || window.event;
+        e.preventDefault();
+        pos1 = pos3 - e.clientX;
+        pos2 = pos4 - e.clientY;
+        pos3 = e.clientX;
+        pos4 = e.clientY;
+        elmnt.style.top = (elmnt.offsetTop - pos2) + "px";
+        elmnt.style.left = (elmnt.offsetLeft - pos1) + "px";
+        elmnt.style.transform = "none";
+      }
+
+      function closeDragElement() {
+        document.onmouseup = null;
+        document.onmousemove = null;
+      }
+    }
+
+    // Window Controls
+    function closeWindow(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function minimizeWindow(id) {
+      var box = document.getElementById(id);
+      var content = box.querySelector('.diary-content');
+      if (content.style.display === 'none') {
+        content.style.display = 'flex';
+      } else {
+        content.style.display = 'none';
+      }
+    }
+
+    // Chatroom Logic (Local Only)
+    function addChatMessage(user, msg, isSystem) {
+      var chatWindow = document.getElementById("chat-messages");
+      if (!chatWindow) return;
+      var line = document.createElement("div");
+      if (isSystem) {
+        line.style.color = "green";
+        line.textContent = "*** " + msg;
+      } else {
+        var userSpan = document.createElement("span");
+        userSpan.style.fontWeight = "bold";
+        userSpan.style.color = (user === "You") ? "blue" : "red";
+        userSpan.textContent = "<" + user + "> ";
+        line.appendChild(userSpan);
+        line.appendChild(document.createTextNode(msg));
+      }
+      chatWindow.appendChild(line);
+      chatWindow.scrollTop = chatWindow.scrollHeight; // Auto-scroll to bottom
+    }
+
+    function sendFakeChat() {
+      var input = document.getElementById("chat-input");
+      var text = input.value.trim();
+      if (text !== "") {
+        addChatMessage("You", text, false);
+        input.value = "";
+      }
+    }
+
+
+    // Fortune Teller Logic
+    var fortunes = [
+      "You win!",
+      "You will find great sucess in the rest of your short life!",
+      "Call from your ex",
+      "10 dollar bill on the ground soon",
+      "you will lose a shoe",
+      "A dubious friend may be an enemy in camouflage",
+      "AI will take over the world",
+      "I am stuck in this fortune machine help me",
+      "your phones screen will break soon",
+      "you will get detention",
+      "you will get a speeding ticket",
+      "your milk is expired",
+      "you are the best!!!",
+      "change your outfit before going out",
+      "the voices are right this time",
+      "you have a cool shirt on right now!",
+      "rember, piracy is not stealing",
+      "it will either be sunny or not tomorow",
+      "i love you",
+      "try linux",
+      "keep one eye open tonight",
+      "if you see a bald man look away",
+      "you will be very happy in the future",
+      "your crush likes you ask them out!",
+      "your phone is listening to you",
+      "use an addblocker like UblockOrigin for pesky popups",
+      "its bad luck to click this button more than 3 times",
+      "never give up",
+      "be nice to people",
+      "you are special",
+      "play more video games",
+      "try something new",
+      "ask your parents for money",
+      "click the bug land button down below 3 times?",
+      "walk a mile tomorow",
+      "florush and grow <3",
+      "dont trust doctors they will sell your organs",
+      "You are not illiteilierate",
+      "you will be hungry soon",
+      "drink water",
+      "A person is never too old to LEn o lea oaie tib ;alekgwi4g094",
+      "foot: a device for walk",
+      "you are an individual",
+      "eat your hair for health and stuff",
+      "today will be yesterday will be tomorow",
+      "this fortune doesnt have calories",
+      "trust no one",
+      "fortne cooke",
+      "you are blessed",
+      "you are cherished",
+      "give someone a smile! you dont know if they need it",
+      "drink some water",
+      "ask more questions",
+      "kill your friends and family?",
+      "run",
+      "you will know when your time has come",
+      "kill 7 billion people",
+      "one part hydrocloric acid, one part bleach, one part window cleaner, three parts drain cleaner, and four parts vinegar",
+      "try playing magic the gathering",
+      "stab someone in the eye with a pen",
+      "call your mom! she misses you",
+      "be a good person!",
+      "make sure to floss daily",
+      "wash your hands",
+      "say thank you to your bus driver",
+      "seek out a dog and pet them within an hour",
+      "send me your moms #",
+      "tape your cameras",
+      "put planks over your windows before bed",
+      "the owner of this site is within 30 ft of you",
+      "most sites track your every move, do not accept cookies",
+      "trust the government they know whats right for you always",
+      "the owner can see you through the camera",
+      "the end is never the end is never the end is never the",
+      "go to the dark web and order 10 lbs of fentanyl"
+    ];
+    function generateFortune() {
+      var textElement = document.getElementById("fortune-text");
+      var randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+      textElement.textContent = randomFortune;
+    }
+
+    // Digital Clock (Random & Countdown)
+    var randomTimeMs = Math.floor(Math.random() * Date.now());
+    function updateClock() {
+      var randomDate = new Date(randomTimeMs);
+      document.getElementById('js-clock').textContent = randomDate.toLocaleTimeString();
+      randomTimeMs -= 1000; // count down!
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Time Spent Counter
+    var startTime = Date.now();
+    function updateTimeSpent() {
+      var elapsed = Math.floor((Date.now() - startTime) / 1000);
+      var m = Math.floor(elapsed / 60);
+      var s = elapsed % 60;
+      document.getElementById('time-spent').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    setInterval(updateTimeSpent, 1000);
+    updateTimeSpent();
+  </script>
+
+</body>
+
+</html>
