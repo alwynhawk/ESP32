@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Add More Books</title>
+  <link rel="icon" id="fav" type="image/png" href="../../favicon-open.png">
+  <script src="../../favicon.js" defer></script>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="article.css">
+</head>
+
+<body>
+
+  <div class="page">
+
+    <div class="page-nav"><a href="../index.html">&laquo; Back to Shelf</a></div>
+
+    <h1 class="article-title">How to Add More Books</h1>
+    <div class="article-meta">a note from the librarian &middot; you</div>
+
+    <div class="article-body">
+
+      <p>Adding a new book to the shelf takes about thirty seconds once you've done it once. There are exactly two files to touch: a new article HTML file, and the shelf index. Everything else (fonts, colors, paper texture, drop-caps) handles itself.</p>
+
+      <h2>Step 1 &mdash; Make the article</h2>
+
+      <ol>
+        <li>Copy <code>articles/_template.html</code> to a new file like <code>articles/the-lottery.html</code>. Use lowercase, dashes, no spaces.</li>
+        <li>Open it and replace <code>TITLE GOES HERE</code> (appears twice: once in &lt;title&gt;, once in &lt;h1&gt;) with the real title.</li>
+        <li>Replace the AUTHOR / YEAR line.</li>
+        <li>Delete the placeholder &lt;p&gt; paragraphs and paste your content. Wrap each paragraph in its own <code>&lt;p&gt;...&lt;/p&gt;</code> tag.</li>
+        <li>Save.</li>
+      </ol>
+
+      <h2>Step 2 &mdash; Put it on the shelf</h2>
+
+      <p>Open <code>reading/index.html</code>. Find the shelf you want it on. Each shelf has two <code>&lt;div class="stack"&gt;</code> sections. Inside one of them, add a line like:</p>
+
+      <pre>&lt;a href="articles/the-lottery.html" class="book b5 h30"&gt;The Lottery&lt;/a&gt;</pre>
+
+      <p>That's it. Save. Refresh the shelf page.</p>
+
+      <h2>Picking a color &amp; height</h2>
+
+      <p>The class names control how the spine looks. Mix and match:</p>
+
+      <p><b>Colors</b> (the <code>bN</code> class): <code>b1</code> dark red, <code>b2</code> navy, <code>b3</code> forest, <code>b4</code> tan, <code>b5</code> purple, <code>b6</code> mustard, <code>b7</code> teal, <code>b8</code> magenta, <code>b9</code> charcoal, <code>b10</code> rust.</p>
+
+      <p><b>Heights</b> (the <code>hN</code> class): <code>h18</code> shortest, then <code>h22</code>, <code>h26</code>, <code>h30</code>, <code>h34</code>, <code>h38</code>, <code>h44</code> tallest. Pick taller heights for longer or more important pieces, vary it across the shelf so it looks natural.</p>
+
+      <h2>Workflow tips</h2>
+
+      <ul>
+        <li>Keep one browser tab open on <code>reading/index.html</code> &mdash; refresh after each add.</li>
+        <li>When you copy long text from a website, run a quick find-and-replace: turn double newlines into <code>&lt;/p&gt;\n&lt;p&gt;</code>, wrap the whole block in &lt;p&gt;...&lt;/p&gt;. Done.</li>
+        <li>If you want section headings inside an article, drop in <code>&lt;h2&gt;Heading&lt;/h2&gt;</code>.</li>
+        <li>For code snippets or monospace bits use <code>&lt;code&gt;...&lt;/code&gt;</code> inline or <code>&lt;pre&gt;...&lt;/pre&gt;</code> for a block.</li>
+        <li>If a piece is too long for ESP32 flash, link out instead: in <code>index.html</code>, point the &lt;a&gt; href at the original URL. Won't work offline but at least the spine looks the same.</li>
+      </ul>
+
+      <h2>Adding a whole new shelf</h2>
+
+      <p>Copy any existing <code>&lt;div class="shelf"&gt;...&lt;/div&gt;</code> block in <code>reading/index.html</code> and paste it below the others. Change the books inside. The shelves auto-stack with no gap thanks to the <code>.shelf + .shelf</code> rule. No CSS changes needed.</p>
+
+      <p>That's the whole system. Go add a story.</p>
+
+    </div>
+
+    <div class="end-mark">&#10086; &#10086; &#10086;</div>
+
+  </div>
+
+</body>
+
+</html>

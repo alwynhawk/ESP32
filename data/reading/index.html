@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reading Room</title>
+  <link rel="icon" id="fav" type="image/png" href="../favicon-open.png">
+  <script src="../favicon.js" defer></script>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    html,
+    body {
+      background: url('../Media/bg/reading.jpg') repeat;
+    }
+
+    .title {
+      background: #fff;
+      color: #000;
+      animation: none;
+    }
+
+    .shelf-wrap {
+      max-width: 760px;
+      margin: 20px auto;
+      padding: 0 12px;
+    }
+
+    .shelf {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-end;
+      gap: 20px;
+      background: linear-gradient(#6b3a18, #4a2810);
+      border: 4px outset #8b5a2b;
+      border-bottom: 14px solid #3a1f0c;
+      padding: 12px 16px 16px 16px;
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.6);
+    }
+
+    .shelf + .shelf {
+      border-top: none;
+      margin-top: -4px;
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 2px;
+      flex: 1 1 0;
+    }
+
+    .book {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 28px 0 18px;
+      font-family: 'Tinos', 'Times New Roman', Times, serif;
+      font-weight: bold;
+      font-size: 13px;
+      color: #f5e9c8;
+      text-decoration: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+      box-shadow: inset 8px 0 0 rgba(0, 0, 0, 0.18), inset -8px 0 0 rgba(0, 0, 0, 0.18);
+      cursor: url('../Media/cursor/Ralsei%20(Deltarune)%20Link%20Select.cur'), pointer;
+      user-select: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .book::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 4px;
+      bottom: 4px;
+      width: 2px;
+      background: rgba(245, 233, 200, 0.5);
+    }
+
+    .book::after {
+      content: "";
+      position: absolute;
+      right: 5px;
+      top: 2px;
+      bottom: 2px;
+      width: 6px;
+      background: repeating-linear-gradient(to bottom, #f5e9c8 0 2px, #d9c89a 2px 3px);
+      border-left: 1px solid rgba(0, 0, 0, 0.3);
+    }
+
+    .book.h18 { height: 24px; font-size: 12px; }
+    .book.h22 { height: 30px; font-size: 13px; }
+    .book.h26 { height: 36px; }
+    .book.h30 { height: 42px; }
+    .book.h34 { height: 48px; font-size: 14px; }
+    .book.h38 { height: 54px; font-size: 14px; }
+    .book.h44 { height: 62px; font-size: 15px; }
+
+    .book.b1 { background: #8b1a1a; }
+    .book.b2 { background: #1a4a8b; }
+    .book.b3 { background: #2d6b2d; }
+    .book.b4 { background: #6b4a1a; }
+    .book.b5 { background: #4a1a6b; }
+    .book.b6 { background: #8b6b1a; }
+    .book.b7 { background: #1a6b6b; }
+    .book.b8 { background: #6b1a4a; }
+    .book.b9 { background: #2d2d2d; }
+    .book.b10 { background: #8b4513; }
+
+  </style>
+</head>
+
+<body>
+
+  <h1 class="title">📖 READING ROOM 📖</h1>
+
+  <nav class="nav">
+    <a href="../index.html" class="nav-btn">&laquo; Home</a>
+  </nav>
+
+  <div class="shelf-wrap">
+    <div class="shelf">
+      <div class="stack">
+        <a href="articles/how-to-add-books.html" class="book b6 h34">★ How to Add Books</a>
+        <a href="#" class="book b1 h38">The Yellow Wallpaper</a>
+        <a href="#" class="book b2 h26">Notes from Underground</a>
+        <a href="#" class="book b3 h22">Bartleby</a>
+        <a href="#" class="book b5 h44">The Lottery</a>
+        <a href="#" class="book b6 h30">Flatland</a>
+      </div>
+      <div class="stack">
+        <a href="#" class="book b7 h34">Library of Babel</a>
+        <a href="#" class="book b8 h18">A&amp;P</a>
+        <a href="#" class="book b9 h30">The Veldt</a>
+        <a href="#" class="book b10 h26">Cask of Amontillado</a>
+        <a href="#" class="book b4 h22">Cat</a>
+      </div>
+    </div>
+
+    <div class="shelf">
+      <div class="stack">
+        <a href="#" class="book b3 h30">Politics &amp; the English Language</a>
+        <a href="#" class="book b1 h38">Why I Write</a>
+        <a href="#" class="book b9 h22">On</a>
+        <a href="#" class="book b5 h26">Shooting an Elephant</a>
+      </div>
+      <div class="stack">
+        <a href="#" class="book b2 h34">A Room of One's Own</a>
+        <a href="#" class="book b8 h44">Self-Reliance</a>
+        <a href="#" class="book b4 h22">Walking</a>
+        <a href="#" class="book b6 h30">Once More to the Lake</a>
+      </div>
+    </div>
+
+    <div class="shelf">
+      <div class="stack">
+        <a href="#" class="book b9 h44">The Colour Out of Space</a>
+        <a href="#" class="book b7 h22">Uzumaki</a>
+        <a href="#" class="book b4 h38">House of Leaves (excerpt)</a>
+        <a href="#" class="book b1 h26">Dog</a>
+      </div>
+      <div class="stack">
+        <a href="#" class="book b5 h34">Petals on the Wind</a>
+        <a href="#" class="book b3 h18">SCP-173</a>
+        <a href="#" class="book b8 h30">Ted the Caver</a>
+        <a href="#" class="book b10 h26">The Russian Sleep Experiment</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slot Machine</title>
+  <link rel="icon" id="fav" type="image/png" href="../favicon-open.png">
+  <script src="../favicon.js" defer></script>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    html,
+    body {
+      background: url('../Media/bg/plad.gif') repeat;
+    }
+
+    .machine {
+      max-width: 360px;
+      margin: 30px auto;
+      background: radial-gradient(ellipse at center, #1a6b3a 0%, #0a3a1a 100%);
+      border: 6px outset #6b3a18;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-family: 'Tinos', 'Times New Roman', serif;
+    }
+
+    .bank {
+      display: flex;
+      justify-content: space-between;
+      background: #062510;
+      color: #ffd700;
+      border: 2px inset #6b3a18;
+      padding: 4px 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .bank b { color: #fff; }
+
+    .reels {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      background: #062510;
+      border: 4px inset #6b3a18;
+      padding: 10px;
+      margin-bottom: 14px;
+    }
+
+    .reel {
+      width: 80px;
+      height: 100px;
+      background: #fff;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .reel img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .pt-row img {
+      width: 18px;
+      height: 18px;
+      object-fit: contain;
+      vertical-align: middle;
+      margin-right: 1px;
+    }
+
+    .msg {
+      font-size: 18px;
+      font-weight: bold;
+      min-height: 24px;
+      margin-bottom: 10px;
+      color: #ffd700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .msg.win { color: #aaffaa; }
+    .msg.lose { color: #ffaaaa; }
+
+    .btn {
+      padding: 8px 24px;
+      background: #c0c0c0;
+      border: 3px outset #fff;
+      color: #000;
+      font-family: 'Comic Neue', cursive;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: url('../Media/cursor/Ralsei%20(Deltarune)%20Link%20Select.cur'), pointer;
+    }
+
+    .btn:active:not(:disabled) { border-style: inset; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .controls { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+
+    .payouts {
+      background: #062510;
+      border: 2px inset #6b3a18;
+      padding: 8px 12px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: #ffd700;
+      text-align: left;
+    }
+
+    .pt-title {
+      text-align: center;
+      letter-spacing: 3px;
+      color: #fff;
+      margin-bottom: 4px;
+      border-bottom: 1px dashed #ffd700;
+      padding-bottom: 2px;
+    }
+
+    .pt-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 1px 0;
+    }
+
+    .pt-row span { color: #fff; font-weight: bold; }
+
+    .pt-odds {
+      text-align: center;
+      margin-top: 6px;
+      padding-top: 4px;
+      border-top: 1px dashed #ffd700;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="title">🎰 SLOT MACHINE 🎰</h1>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-btn">&laquo; Games</a>
+    <a href="../index.html" class="nav-btn">&laquo;&laquo; Home</a>
+  </nav>
+
+  <div class="machine">
+
+    <div class="bank">
+      <span>CHIPS: <b id="chips">500</b></span>
+      <span>BET: <b>25</b></span>
+    </div>
+
+    <div class="reels">
+      <div class="reel" id="r0"></div>
+      <div class="reel" id="r1"></div>
+      <div class="reel" id="r2"></div>
+    </div>
+
+    <div class="msg" id="msg">Pull the lever.</div>
+
+    <div class="controls">
+      <button class="btn" id="spin-btn">SPIN (-25)</button>
+    </div>
+
+    <div class="payouts" id="payouts">
+      <div class="pt-title">PAYOUTS</div>
+      <!-- rows injected by JS -->
+      <div class="pt-odds">ANY-MATCH ODDS &mdash; 1 IN 36</div>
+    </div>
+
+  </div>
+
+  <script src="casino.js"></script>
+  <script>
+    const IMG_DIR = '../Media/games/slots/';
+    const IMG_EXT = '.png';
+    const SYMBOLS = ['cherry', 'lemon', 'orange', 'bell', 'star', 'seven'];
+    const PAYOUT = { cherry: 3, lemon: 5, orange: 8, bell: 15, star: 25, seven: 100 };
+    const BET = 25;
+    let chips = Casino.load();
+    let spinning = false;
+
+    function imgFor(name) {
+      const i = document.createElement('img');
+      i.src = IMG_DIR + name + IMG_EXT;
+      i.alt = name;
+      return i;
+    }
+
+    function setReel(id, name) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      el.appendChild(imgFor(name));
+    }
+
+    function buildPayouts() {
+      const host = document.getElementById('payouts');
+      const odds = host.querySelector('.pt-odds');
+      SYMBOLS.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'pt-row';
+        const left = document.createElement('span');
+        left.appendChild(imgFor(s));
+        left.appendChild(imgFor(s));
+        left.appendChild(imgFor(s));
+        const right = document.createElement('span');
+        right.textContent = PAYOUT[s] + '× BET';
+        row.appendChild(left);
+        row.appendChild(right);
+        host.insertBefore(row, odds);
+      });
+    }
+
+    function refresh() {
+      document.getElementById('chips').textContent = chips;
+      document.getElementById('spin-btn').disabled = spinning || chips < BET;
+    }
+
+    function rnd() { return SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]; }
+    function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    async function spin() {
+      if (spinning || chips < BET) return;
+      spinning = true;
+      chips -= BET;
+      Casino.save(chips);
+      refresh();
+      document.getElementById('msg').textContent = 'Spinning...';
+      document.getElementById('msg').className = 'msg';
+
+      const finals = [rnd(), rnd(), rnd()];
+
+      // shuffle each reel briefly, stagger stops
+      for (let step = 0; step < 12; step++) {
+        for (let i = 0; i < 3; i++) {
+          // freeze earlier reels first
+          if (step >= 4 + i * 3) setReel('r' + i, finals[i]);
+          else setReel('r' + i, rnd());
+        }
+        await sleep(70);
+      }
+      // ensure final state
+      finals.forEach((s, i) => setReel('r' + i, s));
+
+      const allMatch = finals[0] === finals[1] && finals[1] === finals[2];
+      if (allMatch) {
+        const mult = PAYOUT[finals[0]] || 0;
+        const win = BET * mult;
+        chips += win;
+        document.getElementById('msg').textContent = (mult >= 100 ? 'JACKPOT! +' : '+') + win;
+        document.getElementById('msg').className = 'msg win';
+      } else {
+        document.getElementById('msg').textContent = '-' + BET;
+        document.getElementById('msg').className = 'msg lose';
+      }
+
+      Casino.save(chips);
+      spinning = false;
+      refresh();
+    }
+
+    document.getElementById('spin-btn').onclick = spin;
+    buildPayouts();
+    // initial reel state
+    setReel('r0', SYMBOLS[0]);
+    setReel('r1', SYMBOLS[1]);
+    setReel('r2', SYMBOLS[4]);
+    refresh();
+  </script>
+
+</body>
+
+</html>

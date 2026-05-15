@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plinko</title>
+  <link rel="icon" id="fav" type="image/png" href="../favicon-open.png">
+  <script src="../favicon.js" defer></script>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    html,
+    body {
+      background: url('../Media/bg/plad.gif') repeat;
+    }
+
+    .table {
+      max-width: 560px;
+      margin: 20px auto;
+      background: radial-gradient(ellipse at center, #1a6b3a 0%, #0a3a1a 100%);
+      border: 6px outset #6b3a18;
+      box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+      font-family: 'Tinos', 'Times New Roman', serif;
+    }
+
+    .bank {
+      display: flex;
+      justify-content: space-between;
+      background: #062510;
+      color: #ffd700;
+      border: 2px inset #6b3a18;
+      padding: 4px 10px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+    .bank b { color: #fff; }
+
+    .board-wrap {
+      background: #062510;
+      border: 4px inset #6b3a18;
+      padding: 0;
+      display: inline-block;
+      line-height: 0;
+    }
+
+    canvas {
+      display: block;
+      background: #062510;
+    }
+
+    .slots {
+      display: flex;
+      width: 480px;
+      margin: 0 auto;
+      align-items: flex-end;
+    }
+
+    .slot {
+      flex: 1;
+      padding: 6px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      font-weight: bold;
+      color: #000;
+      border: 1px outset #6b3a18;
+      transition: outline 0.1s;
+    }
+
+    .slot.m1 { background: #5a1a1a; color: #fff; }
+    .slot.m2 { background: #8b4a1a; color: #fff; }
+    .slot.m3 { background: #c0a060; }
+    .slot.m4 { background: #d4c890; }
+    .slot.m5 { background: #f0d870; }
+    .slot.m6 { background: #ffd700; }
+
+    .slot.hit { outline: 3px solid #fff; outline-offset: -3px; }
+
+    .msg {
+      font-size: 20px;
+      font-weight: bold;
+      min-height: 26px;
+      margin: 10px 0;
+      letter-spacing: 1px;
+      color: #ffd700;
+      text-transform: uppercase;
+    }
+    .msg.win  { color: #aaffaa; }
+    .msg.lose { color: #ffaaaa; }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 22px;
+      background: #c0c0c0;
+      border: 3px outset #fff;
+      color: #000;
+      font-family: 'Comic Neue', cursive;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: url('../Media/cursor/Ralsei%20(Deltarune)%20Link%20Select.cur'), pointer;
+    }
+    .btn:active:not(:disabled) { border-style: inset; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
+</head>
+
+<body>
+
+  <h1 class="title">🔵 PLINKO 🔵</h1>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-btn">&laquo; Games</a>
+    <a href="../index.html" class="nav-btn">&laquo;&laquo; Home</a>
+  </nav>
+
+  <div class="table">
+
+    <div class="bank">
+      <span>CHIPS: <b id="chips">0</b></span>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="board" width="480" height="440"></canvas>
+    </div>
+    <div class="slots" id="slots"></div>
+
+    <div class="msg" id="msg">Pick a bet to drop a ball.</div>
+
+    <div class="controls">
+      <button class="btn" data-bet="25" id="b25">DROP 25</button>
+      <button class="btn" data-bet="50" id="b50">DROP 50</button>
+    </div>
+
+  </div>
+
+  <script src="casino.js"></script>
+  <script>
+    const ROWS = 12;
+    const SLOTS_N = ROWS + 1; // 13
+    const W = 480, H = 440;
+    const PEG_R = 5;
+    const BALL_R = 8;
+    const TOP_PAD = 30;
+    const BOT_PAD = 28;
+    const GRAVITY = 0.42;
+    const SLOT_W = W / SLOTS_N;
+
+    // payout multipliers (gross). Symmetric. Edges = jackpot, center = grind.
+    const PAYOUT = [350, 10, 3, 1.2, 0.7, 0.5, 0.3, 0.5, 0.7, 1.2, 3, 10, 350];
+
+    let chips = Casino.load();
+    let balls = [];
+    let pegs = [];
+
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const msgEl = document.getElementById('msg');
+    const chipsEl = document.getElementById('chips');
+    const b25 = document.getElementById('b25');
+    const b50 = document.getElementById('b50');
+
+    // Build pegs as a triangle. Row r has (r + 1) pegs.
+    function buildPegs() {
+      const usableH = H - TOP_PAD - BOT_PAD;
+      const rowGap = usableH / (ROWS - 1);
+      for (let r = 0; r < ROWS; r++) {
+        const pegsInRow = r + 1;
+        const y = TOP_PAD + r * rowGap;
+        const totalSpan = (pegsInRow - 1) * SLOT_W;
+        const xStart = (W - totalSpan) / 2;
+        for (let i = 0; i < pegsInRow; i++) {
+          pegs.push({ x: xStart + i * SLOT_W, y });
+        }
+      }
+    }
+
+    function pegRowY(r) {
+      const usableH = H - TOP_PAD - BOT_PAD;
+      const rowGap = usableH / (ROWS - 1);
+      return TOP_PAD + r * rowGap;
+    }
+
+    function buildSlots() {
+      const host = document.getElementById('slots');
+      PAYOUT.forEach((m, i) => {
+        const s = document.createElement('div');
+        let tier;
+        if (m >= 100) tier = 'm6';
+        else if (m >= 10) tier = 'm5';
+        else if (m >= 3) tier = 'm4';
+        else if (m >= 1) tier = 'm3';
+        else if (m >= 0.5) tier = 'm2';
+        else tier = 'm1';
+        s.className = 'slot ' + tier;
+        s.id = 'slot' + i;
+        s.textContent = m + '×';
+        host.appendChild(s);
+      });
+    }
+
+    function refresh() {
+      chipsEl.textContent = chips;
+      b25.disabled = chips < 25;
+      b50.disabled = chips < 50;
+    }
+
+    function setMsg(text, kind) {
+      msgEl.textContent = text || ' ';
+      msgEl.className = 'msg' + (kind ? ' ' + kind : '');
+    }
+
+    function pegRowX(r, pegIdx) {
+      const totalSpan = r * SLOT_W;
+      const xStart = (W - totalSpan) / 2;
+      return xStart + pegIdx * SLOT_W;
+    }
+
+    const SEG_FRAMES = 16; // frames per arc segment
+
+    function spawnBall(bet) {
+      if (chips < bet) return;
+      chips -= bet;
+      Casino.save(chips);
+      refresh();
+
+      // 12 coin flips. Final slot = sum of "right" choices (binomial).
+      const choices = [];
+      let pegIdx = 0;
+      for (let i = 0; i < ROWS; i++) {
+        const c = Math.random() < 0.5 ? 1 : -1;
+        choices.push(c);
+      }
+
+      // build waypoints: each row's peg position (where ball touches) + final slot center
+      const waypoints = [{ x: W / 2, y: 6 }];
+      pegIdx = 0;
+      for (let r = 0; r < ROWS; r++) {
+        waypoints.push({
+          x: pegRowX(r, pegIdx),
+          y: pegRowY(r) - BALL_R - PEG_R
+        });
+        if (choices[r] === 1) pegIdx++;
+      }
+      const finalSlot = pegIdx;
+      waypoints.push({
+        x: (finalSlot + 0.5) * SLOT_W,
+        y: H - BALL_R
+      });
+
+      balls.push({
+        x: W / 2,
+        y: 6,
+        vx: 0,
+        vy: 0,
+        waypoints,
+        segIdx: 0,
+        segFrame: SEG_FRAMES + 1, // forces re-init on first frame
+        squish: 0,
+        finalSlot,
+        bet,
+        alive: true
+      });
+    }
+
+    function settleBall(b) {
+      const slot = b.finalSlot;
+      const mult = PAYOUT[slot];
+      const win = Math.floor(b.bet * mult);
+      chips += win;
+      Casino.save(chips);
+      const net = win - b.bet;
+      if (net > 0) setMsg('WIN +' + net, 'win');
+      else if (net < 0) setMsg('LOSE ' + Math.abs(net), 'lose');
+      else setMsg('PUSH', '');
+      refresh();
+      const slotEl = document.getElementById('slot' + slot);
+      slotEl.classList.add('hit');
+      setTimeout(() => slotEl.classList.remove('hit'), 500);
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, W, H);
+
+      // draw pegs
+      ctx.fillStyle = '#ffd700';
+      for (const p of pegs) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, PEG_R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const b of balls) {
+        if (!b.alive) continue;
+
+        // initialize a new arc segment when previous one completes
+        if (b.segFrame >= SEG_FRAMES) {
+          b.segIdx++;
+          if (b.segIdx >= b.waypoints.length - 1) {
+            // reached final waypoint -- settle
+            b.alive = false;
+            settleBall(b);
+            continue;
+          }
+          const start = b.waypoints[b.segIdx];
+          const end = b.waypoints[b.segIdx + 1];
+          // snap to segment start for safety
+          b.x = start.x;
+          b.y = start.y;
+          const dx = end.x - start.x;
+          const dy = end.y - start.y;
+          const T = SEG_FRAMES;
+          b.vx = dx / T;
+          // vy_init derived so that y reaches end.y after T frames with gravity
+          // y(T) = y0 + vy*T + 0.5*G*T^2
+          b.vy = (dy - 0.5 * GRAVITY * T * T) / T;
+          b.segFrame = 0;
+          b.squish = 0;
+        }
+
+        b.vy += GRAVITY;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.segFrame++;
+
+        // squish/expand effect at moment of peg contact (last frame of segment)
+        if (b.segFrame >= SEG_FRAMES - 1) {
+          b.squish = 1;
+        } else {
+          b.squish *= 0.7;
+        }
+
+        // draw blue ball with slight squish near peg contact
+        const sx = 1 + b.squish * 0.25;
+        const sy = 1 - b.squish * 0.20;
+        const grad = ctx.createRadialGradient(b.x - 2, b.y - 2, 1, b.x, b.y, BALL_R);
+        grad.addColorStop(0, '#cfe6ff');
+        grad.addColorStop(1, '#1a4a8b');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(b.x, b.y, BALL_R * sx, BALL_R * sy, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      balls = balls.filter(b => b.alive);
+      requestAnimationFrame(step);
+    }
+
+    b25.onclick = () => spawnBall(25);
+    b50.onclick = () => spawnBall(50);
+
+    buildPegs();
+    buildSlots();
+    refresh();
+    requestAnimationFrame(step);
+  </script>
+
+</body>
+
+</html>
